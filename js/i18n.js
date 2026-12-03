@@ -45,7 +45,11 @@ window.I18N = {
     "hobbies.reading": "Reading",
     "hobbies.drawing": "Drawing",
     "hobbies.friends": "Going out with friends",
-    "hobbies.movies": "Watching movies and series"
+    "hobbies.movies": "Watching movies and series",
+    "hobbies.reading.text": "Getting lost in a good book is my favourite way to switch off.",
+    "hobbies.drawing.text": "Drawing lets me be creative and clear my head.",
+    "hobbies.friends.text": "Good company, good conversations and spontaneous plans.",
+    "hobbies.movies.text": "Cosy movie nights, and a good series I can't stop watching."
   },
 
   de: {
@@ -91,6 +95,10 @@ window.I18N = {
     "hobbies.reading": "Lesen",
     "hobbies.drawing": "Zeichnen",
     "hobbies.friends": "Mit Freunden unterwegs sein",
-    "hobbies.movies": "Filme und Serien schauen"
+    "hobbies.movies": "Filme und Serien schauen",
+    "hobbies.reading.text": "Mich in einem guten Buch zu verlieren ist meine liebste Art abzuschalten.",
+    "hobbies.drawing.text": "Beim Zeichnen kann ich kreativ sein und den Kopf frei bekommen.",
+    "hobbies.friends.text": "Gute Gesellschaft, gute Gespräche und spontane Pläne.",
+    "hobbies.movies.text": "Gemütliche Filmabende und Serien, bei denen ich nicht aufhören kann."
   }
 };
