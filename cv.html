@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.cv">CV – Simran</title>
+  <meta name="description" content="Simran's experience, education and skills.">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Simran</a>
+      <nav class="site-nav" aria-label="Main navigation" data-i18n-label="nav.label">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About me</a></li>
+          <li><a href="cv.html" data-i18n="nav.cv">CV</a></li>
+          <li><a href="hobbies.html" data-i18n="nav.hobbies">Hobbies</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <div class="lang" role="group" aria-label="Language" data-i18n-label="lang.label">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 data-i18n="cv.title">CV</h1>
+
+    <section>
+      <h2 data-i18n="cv.experience">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Philips</h3>
+          <p data-i18n="cv.philips.role">Working student, Data Analytics</p>
+          <p class="meta" data-i18n="cv.present">Present</p>
+        </li>
+        <li>
+          <h3>Siemens</h3>
+          <p data-i18n="cv.siemens.role">Internship, Data Analytics</p>
+        </li>
+        <li>
+          <h3>Mercedes</h3>
+          <p data-i18n="cv.mercedes.role">Working in data</p>
+          <p class="meta" data-i18n="cv.mercedes.time">7 months</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 data-i18n="cv.education">Education</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Stuttgart Media University (HdM)</h3>
+          <p data-i18n="cv.hdm.role">Business Informatics</p>
+          <p class="meta"><span data-i18n="cv.hdm.time">2023–2027</span> · <span data-i18n="cv.hdm.note">Currently in the 7th semester</span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 data-i18n="cv.skills">Skills</h2>
+      <ul class="chips">
+        <li>SQL</li>
+        <li>Python</li>
+        <li>Power BI / Tableau</li>
+        <li>Excel</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><span data-i18n="footer.made">Made by Simran</span> · <span id="year">2026</span></p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
