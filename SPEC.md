@@ -1,7 +1,7 @@
 # SPEC: Simran's personal website
 
 ## 1. Overview
-A small personal website for Simran, written for peers and the community, whose goal is that visitors get to know Simran. Four pages in English and German. Plain HTML, CSS and JavaScript, no build step, no frameworks, no external requests.
+A small personal website for Simran, written for peers and the community, whose goal is that visitors get to know Simran. Five pages in English and German. Plain HTML, CSS and JavaScript, no build step, no frameworks. The only external request is the guestbook talking to Supabase.
 
 ## 2. Audience and tone
 - Peers: fellow students and people in data and business informatics.
@@ -16,8 +16,9 @@ A small personal website for Simran, written for peers and the community, whose 
 | `about.html` | About me | Short personal intro |
 | `cv.html` | CV | Experience and education timelines, skills |
 | `hobbies.html` | Hobbies | Four interests as cards |
+| `guestbook.html` | Guestbook | Visitors leave a name and a message; entries are stored in Supabase (table `guestbook`, Row Level Security: public read, insert with length limits) and listed newest first |
 
-Shared header on every page: site name "Simran" (links to `index.html`), links Home / About / CV / Hobbies, language switch (EN | DE), theme toggle. Current page marked with `aria-current="page"`. Shared footer: "Made by Simran" and the year only. No contact details.
+Shared header on every page: site name "Simran" (links to `index.html`), links Home / About / CV / Hobbies / Guestbook, language switch (EN | DE), theme toggle. Current page marked with `aria-current="page"`. Shared footer: "Made by Simran" and the year only. No contact details.
 
 ### Home
 - Heading: "Hi, I'm Simran"
@@ -58,7 +59,7 @@ Every visible string exists in English and German. Claude drafts the German; Sim
 - No email, phone, address, contact form or "contact" section
 - No photo or other pictures of Simran
 - No social media links or embeds
-- No analytics, trackers, cookies, cookie banner or third-party scripts, fonts, CDNs or iframes
+- No analytics, trackers, cookies, cookie banner or third-party scripts, fonts, CDNs or iframes. Exception: the guestbook calls the Supabase REST API with `fetch` (no Supabase library). Only the public anon key may be in the code, never the service_role key.
 
 ## 4. Design
 - Mood: warm and friendly. Cream backgrounds, rounded corners (12-16px), soft shadows, generous spacing.
@@ -81,15 +82,16 @@ cv.html
 hobbies.html
 css/style.css      shared styles, light and dark tokens as CSS custom properties
 js/i18n.js         translations: { en: {...}, de: {...} } keyed by string id
-js/main.js         theme toggle, language switch, current-page nav state
+js/main.js         theme toggle, language switch, current-page nav state, like counter
+js/guestbook.js    guestbook: load and add entries via Supabase REST
 SPEC.md
 ```
 
 - All links and assets use relative paths (per `CLAUDE.md`), e.g. `href="css/style.css"`, `href="about.html"`. No leading `/`. This also keeps the site working if GitHub Pages serves it from a sub-path (the repo is named `Simran.github.io` under the account `Simran-Pooni`, so the live URL may not be at the domain root).
 - Language: elements carry `data-i18n="key"`. HTML ships with English text as the no-JavaScript fallback. `main.js` replaces text from `i18n.js`, sets `<html lang>`, and updates the page `<title>`. Default: German if `navigator.language` starts with `de`, otherwise English. Choice saved in `localStorage`.
 - Theme: `data-theme="light|dark"` on `<html>`. Default light. Toggle saved in `localStorage`. A tiny inline script in each `<head>` applies the saved theme before first paint to avoid a flash.
-- `localStorage` access wrapped in try/catch; the site works without it. It stores only theme and language, nothing is sent anywhere.
-- No build tools, no npm, no frameworks, no external URLs in the code.
+- `localStorage` access wrapped in try/catch; the site works without it. It stores theme, language, the like count and the time of the last guestbook entry, only in the visitor's browser. Guestbook entries (name and message) are sent to Supabase, which also sees visitors' IP addresses.
+- No build tools, no npm, no frameworks. The only external URL in the code is the Supabase project URL in `js/guestbook.js`.
 - Hosting: GitHub Pages from `main`, root folder.
 
 ## 6. Acceptance checklist (for the later build)
@@ -99,9 +101,10 @@ SPEC.md
 - [ ] Layout is fine at 360px, 768px and 1280px
 - [ ] Text contrast is at least 4.5:1 in both themes
 - [ ] Keyboard-only navigation works with a visible focus ring
-- [ ] Search of the code finds no `http://` or `https://` resource references, no analytics, no email address, no photo
+- [ ] Search of the code finds no `http://` or `https://` resource references except the Supabase URL, no analytics, no email address, no photo
+- [ ] Guestbook: entries load, a new entry appears, HTML in a message is shown as text
 - [ ] German texts reviewed by Simran
 - [ ] Open items in section 3 (Philips start date, other dates, role titles, degree type) answered or consciously left out
 
 ## 7. Out of scope
-Blog, contact form, CMS, photo gallery, analytics, comments, build pipeline.
+Blog, contact form, CMS, photo gallery, analytics, build pipeline, moderation tools for the guestbook.

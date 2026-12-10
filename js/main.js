@@ -1,5 +1,5 @@
 /* Theme toggle, language switch and current-page nav state.
-   Only the theme and language choices are stored (in localStorage); nothing is sent anywhere. */
+   Theme, language and like count are stored in localStorage; nothing is sent anywhere (the guestbook lives in js/guestbook.js). */
 (function () {
   "use strict";
 
@@ -104,6 +104,18 @@
       likes += 1;
       likeCount.textContent = String(likes);
       writeStore("likes", String(likes));
+
+      /* Little animation: the heart pops and a small heart floats up. */
+      likeButton.classList.remove("pop");
+      void likeButton.offsetWidth; /* restart the animation */
+      likeButton.classList.add("pop");
+      var floater = document.createElement("span");
+      floater.className = "floater";
+      floater.setAttribute("aria-hidden", "true");
+      floater.textContent = "♥";
+      floater.style.setProperty("--dx", Math.round(Math.random() * 60 - 30) + "px");
+      likeButton.parentNode.appendChild(floater);
+      setTimeout(function () { floater.remove(); }, 900);
     });
   }
 

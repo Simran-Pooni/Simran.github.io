@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.guestbook">Guestbook – Simran</title>
+  <meta name="description" content="Simran's guestbook.">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Simran</a>
+      <nav class="site-nav" aria-label="Main navigation" data-i18n-label="nav.label">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About me</a></li>
+          <li><a href="cv.html" data-i18n="nav.cv">CV</a></li>
+          <li><a href="hobbies.html" data-i18n="nav.hobbies">Hobbies</a></li>
+          <li><a href="guestbook.html" data-i18n="nav.guestbook">Guestbook</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <div class="lang" role="group" aria-label="Language" data-i18n-label="lang.label">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 data-i18n="guestbook.title">Guestbook</h1>
+    <div class="guestbook-intro">
+      <p data-i18n="guestbook.intro">Leave a little note, I'd love to read it.</p>
+    </div>
+
+    <form id="guestbook-form" class="gb-form" novalidate>
+      <label for="gb-name" data-i18n="guestbook.name">Name</label>
+      <input type="text" id="gb-name" name="name" maxlength="50" required autocomplete="nickname">
+
+      <label for="gb-message" data-i18n="guestbook.message">Message</label>
+      <textarea id="gb-message" name="message" rows="4" maxlength="1000" required></textarea>
+
+      <!-- Honeypot against simple bots: people never see or fill this. -->
+      <div class="gb-trap" aria-hidden="true">
+        <label for="gb-website">Website</label>
+        <input type="text" id="gb-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="gb-submit" id="gb-submit" data-i18n="guestbook.send">Sign the guestbook</button>
+      <p class="gb-status" id="gb-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2 class="gb-heading" data-i18n="guestbook.entries">Entries</h2>
+    <ul class="gb-list" id="gb-list"></ul>
+    <p class="gb-empty" id="gb-empty" hidden data-i18n="guestbook.empty">No entries yet. Be the first!</p>
+  </main>
+
+  <footer class="site-footer">
+    <p><span data-i18n="footer.made">Made by Simran</span> · <span id="year">2026</span></p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/guestbook.js"></script>
+</body>
+</html>
