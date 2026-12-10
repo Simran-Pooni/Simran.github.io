@@ -13,6 +13,8 @@ window.I18N = {
     "theme.toDark": "Switch to dark mode",
     "theme.toLight": "Switch to light mode",
     "footer.made": "Made by Simran",
+    "like.text": "Like",
+    "like.label": "Like this page",
 
     "title.home": "Simran",
     "title.about": "About me – Simran",
@@ -64,6 +66,8 @@ window.I18N = {
     "theme.toDark": "Zum dunklen Design wechseln",
     "theme.toLight": "Zum hellen Design wechseln",
     "footer.made": "Erstellt von Simran",
+    "like.text": "Gefällt mir",
+    "like.label": "Diese Seite mit „Gefällt mir“ markieren",
 
     "title.home": "Simran",
     "title.about": "Über mich – Simran",

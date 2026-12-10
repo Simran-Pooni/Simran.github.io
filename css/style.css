@@ -229,6 +229,28 @@ a.card:hover {
 .hobby h2 { margin: 0.25rem 0 0; color: var(--text); }
 .hobby p { margin-top: 0.4rem; }
 
+/* Like button */
+.like { margin-top: 2.5rem; text-align: center; }
+
+.like-button {
+  font: inherit;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.1rem;
+  color: var(--accent-text);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.like-button:hover { background: var(--accent-soft); }
+.like-button:active { transform: scale(0.95); }
+.like-count { color: var(--text); font-weight: bold; min-width: 1ch; }
+
 /* CV timeline */
 .timeline {
   list-style: none;

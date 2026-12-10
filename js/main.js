@@ -93,6 +93,20 @@
     });
   }
 
+  /* ---- Like counter (stored only in this browser) ---- */
+  var likeButton = document.getElementById("like-button");
+  var likeCount = document.getElementById("like-count");
+  if (likeButton && likeCount) {
+    var likes = parseInt(readStore("likes"), 10);
+    if (!(likes >= 0)) likes = 0;
+    likeCount.textContent = String(likes);
+    likeButton.addEventListener("click", function () {
+      likes += 1;
+      likeCount.textContent = String(likes);
+      writeStore("likes", String(likes));
+    });
+  }
+
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
